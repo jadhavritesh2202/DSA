@@ -1,55 +1,60 @@
 class Pair{
     int node;
-    int cost;
-    Pair(int node,int cost){
+    int dist;
+    Pair(int node,int dist){
         this.node=node;
-        this.cost=cost;
+        this.dist=dist;
     }
 }
 class Solution {
-    public static int findCheapestCost(int n, int[][] edges, int src, int dst, int k) {
+    
+    public int findCheapestCost(int V, int[][] edges, int src, int dst, int k) {
         // code here
-          ArrayList<ArrayList<Pair>> adj=new ArrayList<>();
-         for(int i=0;i<n;i++){
+        
+        //convert to adj list
+        ArrayList<ArrayList<Pair>> adj=new ArrayList<>();
+        
+        for(int i=0;i<V;i++){
             adj.add(new ArrayList<>());
-         }
-
-         for(int[] flight:edges){
-            int u=flight[0];
-            int v=flight[1];
-            int cost=flight[2];
-            adj.get(u).add(new Pair(v,cost));
-
-         }
-         int[] dist=new int[n];
-         Arrays.fill(dist,Integer.MAX_VALUE);
-         Queue<Pair> q=new LinkedList<>();
-         int steps=0;
-         q.add(new Pair(src,0));
-
-         dist[src]=0;
-
-         while(!q.isEmpty() && steps<=k){
+        }
+        
+        for(int[] edge:edges){
+            int u=edge[0];
+            int v=edge[1];
+            int wt=edge[2];
+            adj.get(u).add(new Pair(v,wt));
+        }
+        
+        int[] distance=new int[V];
+        Arrays.fill(distance,Integer.MAX_VALUE);
+        Queue<Pair> q=new LinkedList<>();
+        q.add(new Pair(src,0));
+        int steps=0;
+        distance[src]=0;
+        while(!q.isEmpty() && steps<=k){
             steps++;
             int size=q.size();
             while(size-->0){
-                Pair p=q.remove();
-                int node=p.node;
-                int cost=p.cost;
-
-                for(Pair nei:adj.get(node)){
-                    int ele=nei.node;
-                    int price=nei.cost;
-
-                    if(cost+price < dist[ele]){
-                        dist[ele]=cost+price;
-                        q.add(new Pair(ele,cost+price));
-                    }
-                }
+                 Pair pair=q.poll();
+                 int node=pair.node;
+                 int cost=pair.dist;
+                 
+                 for(Pair neigh:adj.get(node)){
+                     int ele=neigh.node;
+                     int wt=neigh.dist;
+                     
+                     if(cost+wt<distance[ele]){
+                         distance[ele]=cost+wt;
+                         q.add(new Pair(ele,cost+wt));
+                     }
+                 }
+                 
             }
-         }
-
-       return dist[dst] == Integer.MAX_VALUE ? -1 : dist[dst];
-
+            
+        }
+        
+        return distance[dst]==Integer.MAX_VALUE?-1:distance[dst];
+        
+        
     }
 }
