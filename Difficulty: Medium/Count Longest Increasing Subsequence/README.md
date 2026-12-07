@@ -1,0 +1,5 @@
+<h2><a href="https://www.geeksforgeeks.org/problems/number-of-longest-increasing-subsequence/1">Count Longest Increasing Subsequence</a></h2><h3>Difficulty Level : Difficulty: Medium</h3><hr><div class="problems_problem_content__Xm_eO" style="--text-color: var(--problem-text-color);"><p><span style="font-size: 18px;">Given an integer array <strong>arr[]</strong>, return the number of longest increasing subsequences.&nbsp; </span><span style="font-size: 18px;">Note that a sequence has to be strictly increasing to be counted.</span></p><p><strong><span style="font-size: 18px;">Example:</span></strong></p><pre><span style="font-size: 18px;"><strong>Input: </strong>arr[] = [1, 3, 5, 4, 7]
+<strong>Output: </strong>2
+<strong>Explanation: </strong>The two longest increasing subsequences are [1, 3, 4, 7] and [1, 3, 5, 7].</span></pre><pre><span style="font-size: 18px;"><strong>Input: </strong>arr[] = [2, 2, 2, 2, 2]
+<strong>Output: </strong>5
+<strong>Explanation: </strong>Each LIS has a Length of 1. </span></pre></div><br><p><span style=font-size:18px><strong>Topic Tags : </strong><br><code>Dynamic Programming</code>&nbsp;
