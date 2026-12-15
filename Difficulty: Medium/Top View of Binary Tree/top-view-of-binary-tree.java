@@ -8,8 +8,8 @@ class Node {
         this.left = null;
         this.right = null;
     }
-}
-*/
+} */
+
 class Pair{
     Node node;
     int dist;
@@ -22,15 +22,15 @@ class Solution {
     public ArrayList<Integer> topView(Node root) {
         // code here
         ArrayList<Integer> list=new ArrayList<>();
-        
         TreeMap<Integer,Integer> map=new TreeMap<>();
         Queue<Pair> q=new LinkedList<>();
         q.add(new Pair(root,0));
         
         while(!q.isEmpty()){
-            Pair p=q.remove();
-            Node node=p.node;
-            int dist=p.dist;
+            Pair pair=q.poll();
+            Node node=pair.node;
+            int dist=pair.dist;
+            
             map.putIfAbsent(dist,node.data);
             
             if(node.left!=null){
@@ -39,11 +39,9 @@ class Solution {
             if(node.right!=null){
                 q.add(new Pair(node.right,dist+1));
             }
-           
         }
         list.addAll(map.values());
         return list;
-        
         
     }
 }
